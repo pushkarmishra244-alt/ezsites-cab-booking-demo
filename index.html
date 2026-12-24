@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="pageTitle">Cab Booking — Sample Website</title>
+<meta name="description" content="Book a cab easily: local trips, outstation travel, airport transfers and tour packages. Booking request goes straight to WhatsApp.">
+<style>
+  :root{
+    --navy:#0b1f3a; --navy2:#122c52; --amber:#ffb703; --amber2:#fb8500;
+    --ink:#14213d; --muted:#5b6b82; --bg:#f6f8fc; --card:#fff; --green:#25d366;
+    --radius:18px; --shadow:0 10px 30px rgba(11,31,58,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;padding-bottom:76px}
+  a{text-decoration:none;color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+  /* header */
+  header{position:sticky;top:0;z-index:50;background:rgba(11,31,58,.96);backdrop-filter:blur(6px);color:#fff}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .logo{flex:0 0 auto;width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--amber),var(--amber2));display:flex;align-items:center;justify-content:center;font-size:22px}
+  .brand h1{font-size:17px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52vw}
+  .brand p{font-size:12px;color:#c8d6ee}
+  .bar .call{background:var(--amber);color:#231a00;font-weight:700;padding:9px 16px;border-radius:999px;font-size:14px;white-space:nowrap}
+  /* hero */
+  .hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 60%,#1b3a6b 100%);color:#fff;padding:44px 0 90px;position:relative;overflow:hidden}
+  .hero::after{content:"🚕";position:absolute;right:-10px;bottom:-28px;font-size:150px;opacity:.10;transform:rotate(-6deg)}
+  .eyebrow{display:inline-block;background:rgba(255,183,3,.16);color:var(--amber);border:1px solid rgba(255,183,3,.45);padding:4px 12px;border-radius:999px;font-size:12.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+  .hero h2{font-size:clamp(28px,6vw,46px);line-height:1.15;margin:14px 0 10px;max-width:640px}
+  .hero h2 .hl{color:var(--amber)}
+  .hero p.lead{color:#d7e3f7;max-width:560px;font-size:16.5px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .chip{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.25);padding:6px 13px;border-radius:999px;font-size:13.5px}
+  /* booking card */
+  .book{margin-top:-64px;position:relative;z-index:5}
+  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
+  .card h3{font-size:20px;margin-bottom:4px}
+  .card .sub{color:var(--muted);font-size:14px;margin-bottom:16px}
+  form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .field{display:flex;flex-direction:column;gap:5px}
+  .field.full{grid-column:1/-1}
+  label{font-size:13px;font-weight:600;color:var(--muted)}
+  input,select{font:inherit;font-size:15.5px;padding:12px 13px;border:1.5px solid #d9e2f0;border-radius:12px;background:#fbfcfe;width:100%}
+  input:focus,select:focus{outline:2px solid var(--amber);border-color:var(--amber)}
+  .submit{grid-column:1/-1;background:var(--green);color:#06351a;border:none;font:inherit;font-size:17px;font-weight:800;padding:15px;border-radius:14px;cursor:pointer}
+  .submit:active{transform:scale(.99)}
+  .note{grid-column:1/-1;font-size:13px;color:var(--muted);text-align:center}
+  .err{display:none;grid-column:1/-1;background:#fff3e0;border:1px solid #ffcc80;color:#7a4a00;padding:10px 13px;border-radius:12px;font-size:14px}
+  /* sections */
+  section{padding:44px 0 6px}
+  section h3.title{font-size:clamp(22px,4.5vw,30px);margin-bottom:6px}
+  section p.intro{color:var(--muted);max-width:620px;margin-bottom:20px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .fleet{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+  .fleet .ic{font-size:38px}
+  .fleet h4{font-size:18px;margin:8px 0 4px}
+  .fleet p{color:var(--muted);font-size:14.5px}
+  .fleet .seats{display:inline-block;margin-top:12px;background:#fff6dd;color:#8a5a00;font-weight:700;font-size:12.5px;padding:4px 11px;border-radius:999px}
+  .svc{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+  .svc .ic{font-size:28px}
+  .svc h4{font-size:16.5px;margin:6px 0 3px}
+  .svc p{color:var(--muted);font-size:14px}
+  .routes{display:flex;flex-wrap:wrap;gap:9px}
+  .route{background:#eaf0fb;border:1px solid #cfddf5;padding:8px 15px;border-radius:999px;font-size:14px;font-weight:600}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+  .step{background:var(--navy);color:#fff;border-radius:var(--radius);padding:22px}
+  .step .n{width:34px;height:34px;border-radius:50%;background:var(--amber);color:#231a00;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+  .step p{color:#c8d6ee;font-size:14.5px}
+  .cta{background:linear-gradient(135deg,var(--amber),var(--amber2));border-radius:var(--radius);padding:28px 24px;text-align:center;margin:40px 0 10px}
+  .cta h3{font-size:24px;color:#2b1d00}
+  .cta p{color:#5a3d00;margin:6px 0 16px}
+  .cta .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-block;font-weight:800;padding:13px 26px;border-radius:999px;font-size:15.5px}
+  .btn.dark{background:var(--navy);color:#fff}
+  .btn.wa{background:#fff;color:#0a6b32}
+  footer{margin-top:44px;background:var(--navy);color:#c8d6ee;padding:30px 0 26px;font-size:14px}
+  footer .fname{color:#fff;font-weight:700;font-size:16px;margin-bottom:4px}
+  footer .sample{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.18);font-size:12.5px;color:#93a9cc}
+  /* sticky mobile bar */
+  .sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(8px);box-shadow:0 -4px 18px rgba(11,31,58,.14)}
+  .sticky a{flex:1;text-align:center;font-weight:800;padding:14px;border-radius:14px;font-size:16px}
+  .sticky .c{background:var(--navy);color:#fff}
+  .sticky .w{background:var(--green);color:#06351a}
+  @media(min-width:760px){body{padding-bottom:0}.sticky{display:none}.brand h1{max-width:none}}
+  @media(max-width:560px){form{grid-template-columns:1fr}.field{grid-column:1/-1}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="brand">
+      <div class="logo">🚕</div>
+      <div>
+        <h1 data-biz>North India Cab Service</h1>
+        <p>📍 <span data-city>North India</span> · Cab Booking</p>
+      </div>
+    </div>
+    <a class="call" data-call href="#book">📞 Call Now</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Local · Outstation · Airport · Tours</span>
+    <h2>Book your cab in <span class="hl" data-city>North India</span> — simple, on WhatsApp.</h2>
+    <p class="lead">Fill the short form below and your booking request goes straight to <span data-biz>North India Cab Service</span> on WhatsApp. No app, no advance payment to book.</p>
+    <div class="chips" id="serviceChips"></div>
+  </div>
+</div>
+
+<div class="wrap book" id="book">
+  <div class="card">
+    <h3>🚖 Book a Cab</h3>
+    <p class="sub">Takes less than a minute. You will get a reply on WhatsApp with fare &amp; confirmation.</p>
+    <form id="bookingForm">
+      <div class="field">
+        <label for="pickup">Pickup location</label>
+        <input id="pickup" name="pickup" type="text" placeholder="e.g. Railway station / your area" required>
+      </div>
+      <div class="field">
+        <label for="drop">Drop location</label>
+        <input id="drop" name="drop" type="text" placeholder="e.g. Airport / city name" required>
+      </div>
+      <div class="field">
+        <label for="date">Travel date</label>
+        <input id="date" name="date" type="date" required>
+      </div>
+      <div class="field">
+        <label for="time">Pickup time</label>
+        <input id="time" name="time" type="time" required>
+      </div>
+      <div class="field">
+        <label for="car">Car type</label>
+        <select id="car" name="car">
+          <option>Sedan (4 seater)</option>
+          <option>SUV / Ertiga (6–7 seater)</option>
+          <option>Innova / Innova Crysta</option>
+          <option>Tempo Traveller (12–20 seater)</option>
+          <option>Not sure — suggest best</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="name">Your name</label>
+        <input id="name" name="name" type="text" placeholder="Your name" required>
+      </div>
+      <div class="err" id="formErr"></div>
+      <button class="submit" type="submit">💬 Send Booking on WhatsApp</button>
+      <p class="note">Opens WhatsApp with your trip details filled in — just press send.</p>
+    </form>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h3 class="title">Our Fleet</h3>
+    <p class="intro">Cars for every trip — from a quick city ride to a full family tour.</p>
+    <div class="grid">
+      <div class="fleet"><div class="ic">🚗</div><h4>Sedan</h4><p>Comfortable AC sedan for city rides, airport drops and short outstation trips.</p><span class="seats">4 passengers</span></div>
+      <div class="fleet"><div class="ic">🚙</div><h4>SUV / Ertiga</h4><p>Extra space for family trips, hill stations and longer journeys with luggage.</p><span class="seats">6–7 passengers</span></div>
+      <div class="fleet"><div class="ic">✨</div><h4>Innova / Crysta</h4><p>Premium comfort for weddings, VIP guests, corporate travel and long tours.</p><span class="seats">6–8 passengers</span></div>
+      <div class="fleet"><div class="ic">🚐</div><h4>Tempo Traveller</h4><p>Group travel made easy — yatras, weddings, office trips and family tours.</p><span class="seats">12–20 passengers</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h3 class="title">Services</h3>
+    <p class="intro">One call for all your travel needs in and around <span data-city>North India</span>.</p>
+    <div class="grid">
+      <div class="svc"><div class="ic">🏙️</div><h4>Local City Rides</h4><p>Hourly packages and point-to-point rides within the city.</p></div>
+      <div class="svc"><div class="ic">🛣️</div><h4>Outstation Trips</h4><p>One-way and round trips to nearby cities and hill stations.</p></div>
+      <div class="svc"><div class="ic">✈️</div><h4>Airport Transfers</h4><p>On-time airport pickup and drop, day or night.</p></div>
+      <div class="svc"><div class="ic">🛕</div><h4>Yatra &amp; Tour Packages</h4><p>Char Dham, temple tours and custom holiday itineraries.</p></div>
+      <div class="svc"><div class="ic">💍</div><h4>Wedding Cars</h4><p>Decorated cars and guest transport for wedding functions.</p></div>
+      <div class="svc"><div class="ic">🏢</div><h4>Corporate &amp; Monthly</h4><p>Monthly rentals and staff transport for offices.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h3 class="title">Popular Routes</h3>
+    <p class="intro">Frequently booked trips across North India. Ask on WhatsApp for fare of any route.</p>
+    <div class="routes">
+      <span class="route">Delhi ⇄ Agra</span>
+      <span class="route">Delhi ⇄ Jaipur</span>
+      <span class="route">Delhi ⇄ Haridwar / Rishikesh</span>
+      <span class="route">Delhi ⇄ Manali</span>
+      <span class="route">Delhi ⇄ Shimla</span>
+      <span class="route">Varanasi ⇄ Prayagraj</span>
+      <span class="route">Jaipur ⇄ Udaipur</span>
+      <span class="route">Chandigarh ⇄ Shimla</span>
+      <span class="route">Lucknow ⇄ Ayodhya</span>
+      <span class="route">Char Dham Yatra</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h3 class="title">How Booking Works</h3>
+    <p class="intro">No app download, no sign-up.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><strong>Fill the form</strong><p>Pickup, drop, date and car type — takes under a minute.</p></div>
+      <div class="step"><div class="n">2</div><strong>Send on WhatsApp</strong><p>Your trip details open in WhatsApp. Just press send.</p></div>
+      <div class="step"><div class="n">3</div><strong>Get fare &amp; confirm</strong><p>Receive the fare and driver details on WhatsApp before your trip.</p></div>
+    </div>
+
+    <div class="cta">
+      <h3>Need a cab today?</h3>
+      <p>Call or WhatsApp <span data-biz>North India Cab Service</span> — quick reply, clear fare.</p>
+      <div class="btns">
+        <a class="btn dark" data-call href="#book">📞 Call Now</a>
+        <a class="btn wa" data-wa href="#book" target="_blank" rel="noopener">💬 WhatsApp Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fname" data-biz>North India Cab Service</div>
+    <div>📍 <span data-city>North India</span> · Local &amp; outstation cab booking</div>
+    <div id="footPhone"></div>
+    <p class="sample">Concept sample by Ezsites — your real site will have your photos, fleet and prices.</p>
+  </div>
+</footer>
+
+<div class="sticky">
+  <a class="c" data-call href="#book">📞 Call Now</a>
+  <a class="w" data-wa href="#book" target="_blank" rel="noopener">💬 WhatsApp</a>
+</div>
+
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var biz = (q.get('b') || '').trim() || 'North India Cab Service';
+  var city = (q.get('c') || '').trim() || 'North India';
+  var rawPhone = (q.get('p') || '').replace(/\D/g,'');
+  if (rawPhone.length === 11 && rawPhone.charAt(0) === '0') rawPhone = '91' + rawPhone.slice(1);
+  if (rawPhone.length === 10) rawPhone = '91' + rawPhone;
+  var phone = (rawPhone.length >= 11 && rawPhone.length <= 15) ? rawPhone : '';
+  var services = (q.get('s') || '').split(',').map(function(x){return x.trim();}).filter(Boolean).slice(0,4);
+  if (!services.length) services = ['Local & outstation cabs','Airport transfers','Tour packages','Tempo Traveller hire'];
+
+  document.title = biz + ' — Cab Booking in ' + city;
+  document.querySelectorAll('[data-biz]').forEach(function(el){ el.textContent = biz; });
+  document.querySelectorAll('[data-city]').forEach(function(el){ el.textContent = city; });
+
+  var chips = document.getElementById('serviceChips');
+  services.forEach(function(s){
+    var span = document.createElement('span');
+    span.className = 'chip';
+    span.textContent = '✓ ' + s;
+    chips.appendChild(span);
+  });
+
+  var waText = encodeURIComponent('Namaste ' + biz + ', I want to book a cab in ' + city + '. Please share fare and availability.');
+  document.querySelectorAll('[data-call]').forEach(function(a){
+    if (phone) a.href = 'tel:+' + phone;
+  });
+  document.querySelectorAll('[data-wa]').forEach(function(a){
+    if (phone) a.href = 'https://wa.me/' + phone + '?text=' + waText;
+  });
+  if (phone) {
+    var fp = document.getElementById('footPhone');
+    fp.textContent = '📞 +' + phone.slice(0,2) + ' ' + phone.slice(2,7) + ' ' + phone.slice(7);
+  }
+
+  var dateInput = document.getElementById('date');
+  var today = new Date();
+  dateInput.min = today.toISOString().slice(0,10);
+
+  document.getElementById('bookingForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var err = document.getElementById('formErr');
+    if (!phone) {
+      err.textContent = 'This is a sample page without a booking number. The real website will send bookings to the business WhatsApp.';
+      err.style.display = 'block';
+      return;
+    }
+    err.style.display = 'none';
+    var v = function(id){ return document.getElementById(id).value.trim(); };
+    var msg = 'Namaste ' + biz + ', I want to book a cab.\n\n' +
+      'Name: ' + v('name') + '\n' +
+      'Pickup: ' + v('pickup') + '\n' +
+      'Drop: ' + v('drop') + '\n' +
+      'Date: ' + v('date') + '\n' +
+      'Time: ' + v('time') + '\n' +
+      'Car type: ' + v('car') + '\n\n' +
+      'Please share the fare and confirm availability. Thank you!';
+    window.open('https://wa.me/' + phone + '?text=' + encodeURIComponent(msg), '_blank');
+  });
+})();
+</script>
+</body>
+</html>
