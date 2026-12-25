@@ -3,219 +3,383 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title id="pageTitle">Cab Booking — Sample Website</title>
-<meta name="description" content="Book a cab easily: local trips, outstation travel, airport transfers and tour packages. Booking request goes straight to WhatsApp.">
+<title>Cab Booking — Sample Website by Ezsites</title>
+<meta name="description" content="Book a cab on WhatsApp: local trips, outstation travel, airport transfers and tour packages. Concept sample by Ezsites.">
+<meta property="og:title" content="Cab Booking — WhatsApp Booking Sample">
+<meta property="og:description" content="Local, outstation, airport and tour cab booking that lands straight on WhatsApp.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230E4D3C'/%3E%3Crect x='6' y='6' width='52' height='52' rx='7' fill='none' stroke='%23F7F5EE' stroke-width='4'/%3E%3Cpath d='M14 40h36M20 40l5-12h14l5 12' stroke='%23F5B301' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='44' r='4' fill='%23F7F5EE'/%3E%3Ccircle cx='42' cy='44' r='4' fill='%23F7F5EE'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --navy:#0b1f3a; --navy2:#122c52; --amber:#ffb703; --amber2:#fb8500;
-    --ink:#14213d; --muted:#5b6b82; --bg:#f6f8fc; --card:#fff; --green:#25d366;
-    --radius:18px; --shadow:0 10px 30px rgba(11,31,58,.12);
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;padding-bottom:76px}
-  a{text-decoration:none;color:inherit}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
-  /* header */
-  header{position:sticky;top:0;z-index:50;background:rgba(11,31,58,.96);backdrop-filter:blur(6px);color:#fff}
-  .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
-  .brand{display:flex;align-items:center;gap:10px;min-width:0}
-  .logo{flex:0 0 auto;width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--amber),var(--amber2));display:flex;align-items:center;justify-content:center;font-size:22px}
-  .brand h1{font-size:17px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52vw}
-  .brand p{font-size:12px;color:#c8d6ee}
-  .bar .call{background:var(--amber);color:#231a00;font-weight:700;padding:9px 16px;border-radius:999px;font-size:14px;white-space:nowrap}
-  /* hero */
-  .hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 60%,#1b3a6b 100%);color:#fff;padding:44px 0 90px;position:relative;overflow:hidden}
-  .hero::after{content:"🚕";position:absolute;right:-10px;bottom:-28px;font-size:150px;opacity:.10;transform:rotate(-6deg)}
-  .eyebrow{display:inline-block;background:rgba(255,183,3,.16);color:var(--amber);border:1px solid rgba(255,183,3,.45);padding:4px 12px;border-radius:999px;font-size:12.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
-  .hero h2{font-size:clamp(28px,6vw,46px);line-height:1.15;margin:14px 0 10px;max-width:640px}
-  .hero h2 .hl{color:var(--amber)}
-  .hero p.lead{color:#d7e3f7;max-width:560px;font-size:16.5px}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-  .chip{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.25);padding:6px 13px;border-radius:999px;font-size:13.5px}
-  /* booking card */
-  .book{margin-top:-64px;position:relative;z-index:5}
-  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
-  .card h3{font-size:20px;margin-bottom:4px}
-  .card .sub{color:var(--muted);font-size:14px;margin-bottom:16px}
-  form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .field{display:flex;flex-direction:column;gap:5px}
-  .field.full{grid-column:1/-1}
-  label{font-size:13px;font-weight:600;color:var(--muted)}
-  input,select{font:inherit;font-size:15.5px;padding:12px 13px;border:1.5px solid #d9e2f0;border-radius:12px;background:#fbfcfe;width:100%}
-  input:focus,select:focus{outline:2px solid var(--amber);border-color:var(--amber)}
-  .submit{grid-column:1/-1;background:var(--green);color:#06351a;border:none;font:inherit;font-size:17px;font-weight:800;padding:15px;border-radius:14px;cursor:pointer}
-  .submit:active{transform:scale(.99)}
-  .note{grid-column:1/-1;font-size:13px;color:var(--muted);text-align:center}
-  .err{display:none;grid-column:1/-1;background:#fff3e0;border:1px solid #ffcc80;color:#7a4a00;padding:10px 13px;border-radius:12px;font-size:14px}
-  /* sections */
-  section{padding:44px 0 6px}
-  section h3.title{font-size:clamp(22px,4.5vw,30px);margin-bottom:6px}
-  section p.intro{color:var(--muted);max-width:620px;margin-bottom:20px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
-  .fleet{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
-  .fleet .ic{font-size:38px}
-  .fleet h4{font-size:18px;margin:8px 0 4px}
-  .fleet p{color:var(--muted);font-size:14.5px}
-  .fleet .seats{display:inline-block;margin-top:12px;background:#fff6dd;color:#8a5a00;font-weight:700;font-size:12.5px;padding:4px 11px;border-radius:999px}
-  .svc{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
-  .svc .ic{font-size:28px}
-  .svc h4{font-size:16.5px;margin:6px 0 3px}
-  .svc p{color:var(--muted);font-size:14px}
-  .routes{display:flex;flex-wrap:wrap;gap:9px}
-  .route{background:#eaf0fb;border:1px solid #cfddf5;padding:8px 15px;border-radius:999px;font-size:14px;font-weight:600}
-  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
-  .step{background:var(--navy);color:#fff;border-radius:var(--radius);padding:22px}
-  .step .n{width:34px;height:34px;border-radius:50%;background:var(--amber);color:#231a00;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
-  .step p{color:#c8d6ee;font-size:14.5px}
-  .cta{background:linear-gradient(135deg,var(--amber),var(--amber2));border-radius:var(--radius);padding:28px 24px;text-align:center;margin:40px 0 10px}
-  .cta h3{font-size:24px;color:#2b1d00}
-  .cta p{color:#5a3d00;margin:6px 0 16px}
-  .cta .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-  .btn{display:inline-block;font-weight:800;padding:13px 26px;border-radius:999px;font-size:15.5px}
-  .btn.dark{background:var(--navy);color:#fff}
-  .btn.wa{background:#fff;color:#0a6b32}
-  footer{margin-top:44px;background:var(--navy);color:#c8d6ee;padding:30px 0 26px;font-size:14px}
-  footer .fname{color:#fff;font-weight:700;font-size:16px;margin-bottom:4px}
-  footer .sample{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.18);font-size:12.5px;color:#93a9cc}
-  /* sticky mobile bar */
-  .sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(8px);box-shadow:0 -4px 18px rgba(11,31,58,.14)}
-  .sticky a{flex:1;text-align:center;font-weight:800;padding:14px;border-radius:14px;font-size:16px}
-  .sticky .c{background:var(--navy);color:#fff}
-  .sticky .w{background:var(--green);color:#06351a}
-  @media(min-width:760px){body{padding-bottom:0}.sticky{display:none}.brand h1{max-width:none}}
-  @media(max-width:560px){form{grid-template-columns:1fr}.field{grid-column:1/-1}}
+:root{
+  --highway:#0E4D3C; --highway-deep:#083528; --sign:#F7F5EE; --signal:#F5B301;
+  --asphalt:#1E2426; --reflector:#E85D26; --mist:#DCE8E2; --wa:#1FA855;
+  --ink:#1E2426; --muted:#4C5A57; --line:#C9D6CF;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Public Sans",system-ui,sans-serif;background:var(--sign);color:var(--ink);line-height:1.6;font-size:16.5px;padding-bottom:78px}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--signal);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3,.display{font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.01em;line-height:1.05}
+
+/* concept strip */
+.concept{background:var(--asphalt);color:var(--sign);font-size:13px;text-align:center;padding:8px 16px}
+.concept b{color:var(--signal)}
+
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(8,53,40,.96);backdrop-filter:blur(8px);color:var(--sign)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.plate{flex:0 0 auto;width:46px;height:46px;border:3px solid var(--sign);border-radius:9px;display:grid;place-items:center;background:var(--highway)}
+.plate svg{width:30px;height:30px}
+.brand .name{font-family:"Oswald",sans-serif;font-weight:600;font-size:19px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:48vw}
+.brand .sub{font-size:12.5px;color:var(--mist)}
+.call-btn{background:var(--signal);color:#241a00;font-weight:800;padding:11px 20px;border-radius:999px;font-size:15px;min-height:44px;display:inline-flex;align-items:center;transition:transform .2s}
+.call-btn:hover{transform:translateY(-2px)}
+
+/* hero — highway sign board */
+.hero{background:linear-gradient(180deg,var(--highway) 0%,var(--highway-deep) 100%);color:var(--sign);padding:26px 0 0;overflow:hidden}
+.signboard{border:4px solid var(--sign);border-radius:22px;padding:clamp(26px,5vw,54px);position:relative;background:radial-gradient(900px 420px at 85% -10%,rgba(245,179,1,.18),transparent 60%)}
+.signboard::before,.signboard::after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:var(--mist);opacity:.85}
+.signboard::before{top:14px;left:14px}.signboard::after{top:14px;right:14px}
+.route-tag{display:inline-flex;align-items:center;gap:9px;border:2px solid var(--signal);color:var(--signal);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:6px 14px;border-radius:999px}
+.hero h1{font-size:clamp(42px,8.5vw,92px);font-weight:700;margin:20px 0 14px;max-width:12ch}
+.hero h1 .city{color:var(--signal)}
+.hero .lead{color:var(--mist);max-width:56ch;font-size:clamp(16px,2.2vw,19px)}
+.hero .lead b{color:var(--sign)}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.chip{border:1.5px solid rgba(247,245,238,.55);padding:7px 15px;border-radius:999px;font-size:14px;font-weight:600}
+.chip::before{content:"✓ ";color:var(--signal);font-weight:800}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:9px;font-weight:800;padding:15px 28px;border-radius:999px;font-size:16px;min-height:52px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-wa{background:var(--wa);color:#fff;box-shadow:0 12px 28px rgba(31,168,85,.35)}
+.btn-ghost{border:2px solid var(--sign);color:var(--sign)}
+/* road */
+.road{margin-top:38px;height:74px;position:relative;background:var(--asphalt);border-top:4px solid var(--sign)}
+.road .dashes{position:absolute;left:0;right:0;top:50%;height:6px;transform:translateY(-50%);background:repeating-linear-gradient(90deg,var(--signal) 0 46px,transparent 46px 86px);animation:dash 1.1s linear infinite}
+@keyframes dash{to{background-position-x:-86px}}
+.road .cab{position:absolute;bottom:12px;left:6%;width:118px;animation:drive 7s ease-in-out infinite alternate}
+@keyframes drive{from{left:4%}to{left:min(72%,760px)}}
+.road .km{position:absolute;top:8px;right:18px;color:var(--mist);font-size:12.5px;font-weight:700;letter-spacing:.1em}
+
+/* booking ticket */
+.book{margin-top:-8px;position:relative;z-index:5;padding-top:34px}
+.ticket{background:#fff;border:2px solid var(--asphalt);border-radius:20px;box-shadow:10px 10px 0 var(--signal);padding:clamp(22px,4vw,36px);display:grid;grid-template-columns:1fr 300px;gap:30px}
+.ticket h2{font-size:clamp(28px,4.5vw,40px)}
+.ticket .sub{color:var(--muted);margin:8px 0 20px;max-width:52ch}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+label{font-size:13.5px;font-weight:700}
+input,select{font:inherit;font-size:16px;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:#FCFCF8;width:100%;min-height:50px}
+input:focus,select:focus{outline:3px solid rgba(245,179,1,.55);border-color:var(--highway)}
+.submit{grid-column:1/-1;background:var(--wa);color:#fff;border:none;font:inherit;font-size:17.5px;font-weight:800;padding:16px;border-radius:14px;cursor:pointer;min-height:56px;transition:transform .15s}
+.submit:hover{transform:translateY(-2px)}
+.note{grid-column:1/-1;font-size:13.5px;color:var(--muted);text-align:center}
+.err{display:none;grid-column:1/-1;background:#FFF3E0;border:1.5px solid var(--signal);color:#6b4a00;padding:12px 14px;border-radius:12px;font-size:14.5px}
+.stub{border-left:3px dashed var(--line);padding-left:26px;display:flex;flex-direction:column;gap:14px}
+.stub .stub-title{font-family:"Oswald",sans-serif;text-transform:uppercase;font-size:15px;letter-spacing:.08em;color:var(--highway)}
+.stub .row{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;border-bottom:1px solid #EDF1EC;padding-bottom:9px}
+.stub .row span:first-child{color:var(--muted)}
+.stub .row b{text-align:right}
+.stub .fare{margin-top:auto;background:var(--mist);border-radius:14px;padding:16px}
+.stub .fare .amt{font-family:"Oswald",sans-serif;font-size:34px;font-weight:700;color:var(--highway-deep);line-height:1}
+.stub .fare p{font-size:12.5px;color:var(--muted);margin-top:6px}
+
+/* sections */
+section{padding:64px 0 8px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.sec-head h2{font-size:clamp(32px,5.5vw,52px)}
+.sec-head p{color:var(--muted);max-width:46ch}
+.sample-tag{display:inline-block;background:var(--signal);color:#241a00;font-weight:800;font-size:12px;letter-spacing:.07em;text-transform:uppercase;padding:4px 11px;border-radius:6px;vertical-align:middle;margin-left:10px}
+
+/* fleet spec rows */
+.fleet{border-top:2px solid var(--asphalt)}
+.fleet-row{display:grid;grid-template-columns:64px 1.2fr 2fr auto;gap:20px;align-items:center;padding:22px 6px;border-bottom:1.5px solid var(--line);transition:background .2s,padding-left .2s}
+.fleet-row:hover{background:#fff;padding-left:16px}
+.fleet-row .ic{width:56px;height:56px;border-radius:14px;background:var(--highway);display:grid;place-items:center}
+.fleet-row .ic svg{width:34px;height:34px}
+.fleet-row h3{font-size:23px}
+.fleet-row p{color:var(--muted);font-size:15px;max-width:52ch}
+.seats{font-family:"Oswald",sans-serif;font-weight:600;text-transform:uppercase;background:var(--asphalt);color:var(--signal);padding:8px 15px;border-radius:999px;font-size:14px;white-space:nowrap}
+
+/* fare board */
+.fare-board{background:var(--asphalt);color:var(--sign);border-radius:22px;padding:clamp(24px,4vw,40px)}
+.fare-board h2{color:var(--sign)}
+.fare-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px;margin-top:24px}
+.fare-card{border:2px solid rgba(247,245,238,.3);border-radius:16px;padding:20px;transition:border-color .2s,transform .2s}
+.fare-card:hover{border-color:var(--signal);transform:translateY(-4px)}
+.fare-card.featured{background:var(--signal);color:#241a00;border-color:var(--signal)}
+.fare-card h3{font-size:19px}
+.fare-card .per{font-family:"Oswald",sans-serif;font-size:40px;font-weight:700;line-height:1.1;margin:8px 0 2px}
+.fare-card .per small{font-size:16px;font-weight:600}
+.fare-card p{font-size:14px;opacity:.85}
+.fare-note{margin-top:18px;font-size:13.5px;color:var(--mist)}
+.fare-board .sample-tag{margin-left:0}
+
+/* routes marquee */
+.marquee{overflow:hidden;border-block:2px solid var(--asphalt);padding:16px 0;margin-top:8px;background:#fff}
+.marquee-track{display:flex;gap:44px;width:max-content;animation:scroll 30s linear infinite;font-family:"Oswald",sans-serif;font-size:21px;font-weight:600;text-transform:uppercase;white-space:nowrap}
+.marquee-track span::after{content:"◆";color:var(--reflector);margin-left:44px;font-size:13px;vertical-align:middle}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.route-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.route-btn{font:inherit;font-weight:700;font-size:14.5px;background:#fff;border:1.5px solid var(--highway);color:var(--highway-deep);padding:11px 18px;border-radius:999px;cursor:pointer;min-height:44px;transition:background .2s,color .2s}
+.route-btn:hover{background:var(--highway);color:var(--sign)}
+
+/* services */
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.svc{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:24px;transition:transform .2s,box-shadow .2s}
+.svc:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(14,77,60,.14)}
+.svc .ic{width:48px;height:48px;border-radius:12px;background:var(--mist);display:grid;place-items:center;margin-bottom:14px}
+.svc .ic svg{width:27px;height:27px;stroke:var(--highway)}
+.svc h3{font-size:20px;margin-bottom:5px}
+.svc p{color:var(--muted);font-size:15px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.step{background:var(--highway);color:var(--sign);border-radius:18px;padding:26px;position:relative;overflow:hidden}
+.step .n{font-family:"Oswald",sans-serif;font-size:64px;font-weight:700;color:transparent;-webkit-text-stroke:2px var(--signal);line-height:1}
+.step h3{font-size:21px;margin:12px 0 6px}
+.step p{color:var(--mist);font-size:15px}
+
+/* final cta */
+.final{background:var(--signal);border-radius:22px;padding:clamp(30px,5vw,52px);text-align:center;margin:56px 0 8px}
+.final h2{font-size:clamp(34px,6vw,58px);color:#241a00}
+.final p{color:#5a4300;margin:12px auto 24px;max-width:52ch}
+.final .btn-dark{background:var(--asphalt);color:var(--sign)}
+.final .btn-white{background:#fff;color:#0a6b32}
+
+footer{margin-top:64px;background:var(--highway-deep);color:var(--mist);padding:44px 0 30px}
+footer .big{font-family:"Oswald",sans-serif;font-size:clamp(34px,7vw,68px);font-weight:700;text-transform:uppercase;color:var(--sign);line-height:1;overflow-wrap:anywhere}
+footer .meta{margin-top:14px;font-size:15px}
+footer .sample{margin-top:24px;padding-top:18px;border-top:1px solid rgba(247,245,238,.25);font-size:13px}
+footer .sample b{color:var(--signal)}
+
+/* sticky mobile */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(247,245,238,.96);backdrop-filter:blur(8px);box-shadow:0 -4px 20px rgba(30,36,38,.16)}
+.sticky a{flex:1;text-align:center;font-weight:800;padding:15px;border-radius:14px;font-size:16px;min-height:52px}
+.sticky .c{background:var(--asphalt);color:var(--sign)}
+.sticky .w{background:var(--wa);color:#fff}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease-out,transform .7s ease-out}
+.reveal.in{opacity:1;transform:none}
+
+@media(min-width:820px){body{padding-bottom:0}.sticky{display:none}.brand .name{max-width:none}}
+@media(max-width:860px){
+  .ticket{grid-template-columns:1fr}
+  .stub{border-left:none;border-top:3px dashed var(--line);padding-left:0;padding-top:22px}
+  .fleet-row{grid-template-columns:56px 1fr;grid-template-rows:auto auto}
+  .fleet-row p{grid-column:2}
+  .fleet-row .seats{grid-column:2;justify-self:start}
+}
+@media(max-width:560px){form{grid-template-columns:1fr}.field{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}.reveal{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
 
+<p class="concept"><b>Concept sample by Ezsites</b> — not the official website. Your real site gets your photos, fleet and prices.</p>
+
 <header>
   <div class="wrap bar">
     <div class="brand">
-      <div class="logo">🚕</div>
+      <div class="plate" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M10 42h44M17 42l6-15h18l6 15" stroke="#F5B301" stroke-width="5" stroke-linecap="round"/><circle cx="21" cy="47" r="4.5" fill="#F7F5EE"/><circle cx="43" cy="47" r="4.5" fill="#F7F5EE"/></svg></div>
       <div>
-        <h1 data-biz>North India Cab Service</h1>
-        <p>📍 <span data-city>North India</span> · Cab Booking</p>
+        <div class="name" data-biz>North India Cab Service</div>
+        <div class="sub"><span data-city>North India</span> · Cab booking</div>
       </div>
     </div>
-    <a class="call" data-call href="#book">📞 Call Now</a>
+    <a class="call-btn" data-call href="#book">Call now</a>
   </div>
 </header>
 
 <div class="hero">
   <div class="wrap">
-    <span class="eyebrow">Local · Outstation · Airport · Tours</span>
-    <h2>Book your cab in <span class="hl" data-city>North India</span> — simple, on WhatsApp.</h2>
-    <p class="lead">Fill the short form below and your booking request goes straight to <span data-biz>North India Cab Service</span> on WhatsApp. No app, no advance payment to book.</p>
-    <div class="chips" id="serviceChips"></div>
+    <div class="signboard">
+      <span class="route-tag">Local · Outstation · Airport · Tours</span>
+      <h1>Your cab in <span class="city" data-city>North India</span>, booked on WhatsApp.</h1>
+      <p class="lead">Fill one short form and the booking lands straight on <b data-biz>North India Cab Service</b> WhatsApp. No app to download, no advance payment to book — fare confirmed before you travel.</p>
+      <div class="chips" id="serviceChips"></div>
+      <div class="hero-ctas">
+        <a class="btn btn-wa" href="#book">Book a cab</a>
+        <a class="btn btn-ghost" data-wa href="#book" target="_blank" rel="noopener">WhatsApp us</a>
+      </div>
+    </div>
+  </div>
+  <div class="road" aria-hidden="true">
+    <div class="dashes"></div>
+    <div class="km">NH · KM 0 → YOUR TRIP</div>
+    <svg class="cab" viewBox="0 0 160 62" fill="none"><path d="M8 44h144M28 44l14-22h52l20 22" stroke="#F7F5EE" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 22v22M86 22l8 22" stroke="#F5B301" stroke-width="5"/><rect x="58" y="8" width="30" height="11" rx="3" fill="#F5B301"/><circle cx="42" cy="49" r="9" fill="#F7F5EE"/><circle cx="118" cy="49" r="9" fill="#F7F5EE"/><circle cx="42" cy="49" r="4" fill="#1E2426"/><circle cx="118" cy="49" r="4" fill="#1E2426"/></svg>
   </div>
 </div>
 
 <div class="wrap book" id="book">
-  <div class="card">
-    <h3>🚖 Book a Cab</h3>
-    <p class="sub">Takes less than a minute. You will get a reply on WhatsApp with fare &amp; confirmation.</p>
-    <form id="bookingForm">
-      <div class="field">
-        <label for="pickup">Pickup location</label>
-        <input id="pickup" name="pickup" type="text" placeholder="e.g. Railway station / your area" required>
+  <div class="ticket reveal">
+    <div>
+      <h2>Book your ride</h2>
+      <p class="sub">Under a minute. Your details open in WhatsApp, ready to send — reply comes back with fare and confirmation.</p>
+      <form id="bookingForm">
+        <div class="field">
+          <label for="pickup">Pickup location</label>
+          <input id="pickup" name="pickup" type="text" placeholder="Railway station / your area" required>
+        </div>
+        <div class="field">
+          <label for="drop">Drop location</label>
+          <input id="drop" name="drop" type="text" placeholder="Airport / city name" required>
+        </div>
+        <div class="field">
+          <label for="date">Travel date</label>
+          <input id="date" name="date" type="date" required>
+        </div>
+        <div class="field">
+          <label for="time">Pickup time</label>
+          <input id="time" name="time" type="time" required>
+        </div>
+        <div class="field">
+          <label for="car">Car type</label>
+          <select id="car" name="car">
+            <option>Sedan (4 seater)</option>
+            <option>SUV / Ertiga (6–7 seater)</option>
+            <option>Innova / Innova Crysta</option>
+            <option>Tempo Traveller (12–20 seater)</option>
+            <option>Not sure — suggest best</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" placeholder="Your name" required>
+        </div>
+        <div class="err" id="formErr" role="alert"></div>
+        <button class="submit" type="submit">Send booking on WhatsApp</button>
+        <p class="note">Opens WhatsApp with your trip filled in — just press send.</p>
+      </form>
+    </div>
+    <aside class="stub" aria-label="Booking summary">
+      <div class="stub-title">Trip ticket</div>
+      <div class="row"><span>Operator</span><b data-biz>North India Cab Service</b></div>
+      <div class="row"><span>Base city</span><b data-city>North India</b></div>
+      <div class="row"><span>Route</span><b id="stubRoute">Pickup → Drop</b></div>
+      <div class="row"><span>When</span><b id="stubWhen">Pick date &amp; time</b></div>
+      <div class="row"><span>Car</span><b id="stubCar">Sedan (4 seater)</b></div>
+      <div class="fare">
+        <div class="amt" id="stubFare">Fare on WhatsApp</div>
+        <p>Exact fare is confirmed on WhatsApp before your trip. Sample rates below.</p>
       </div>
-      <div class="field">
-        <label for="drop">Drop location</label>
-        <input id="drop" name="drop" type="text" placeholder="e.g. Airport / city name" required>
-      </div>
-      <div class="field">
-        <label for="date">Travel date</label>
-        <input id="date" name="date" type="date" required>
-      </div>
-      <div class="field">
-        <label for="time">Pickup time</label>
-        <input id="time" name="time" type="time" required>
-      </div>
-      <div class="field">
-        <label for="car">Car type</label>
-        <select id="car" name="car">
-          <option>Sedan (4 seater)</option>
-          <option>SUV / Ertiga (6–7 seater)</option>
-          <option>Innova / Innova Crysta</option>
-          <option>Tempo Traveller (12–20 seater)</option>
-          <option>Not sure — suggest best</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="name">Your name</label>
-        <input id="name" name="name" type="text" placeholder="Your name" required>
-      </div>
-      <div class="err" id="formErr"></div>
-      <button class="submit" type="submit">💬 Send Booking on WhatsApp</button>
-      <p class="note">Opens WhatsApp with your trip details filled in — just press send.</p>
-    </form>
+    </aside>
   </div>
 </div>
 
 <section>
   <div class="wrap">
-    <h3 class="title">Our Fleet</h3>
-    <p class="intro">Cars for every trip — from a quick city ride to a full family tour.</p>
-    <div class="grid">
-      <div class="fleet"><div class="ic">🚗</div><h4>Sedan</h4><p>Comfortable AC sedan for city rides, airport drops and short outstation trips.</p><span class="seats">4 passengers</span></div>
-      <div class="fleet"><div class="ic">🚙</div><h4>SUV / Ertiga</h4><p>Extra space for family trips, hill stations and longer journeys with luggage.</p><span class="seats">6–7 passengers</span></div>
-      <div class="fleet"><div class="ic">✨</div><h4>Innova / Crysta</h4><p>Premium comfort for weddings, VIP guests, corporate travel and long tours.</p><span class="seats">6–8 passengers</span></div>
-      <div class="fleet"><div class="ic">🚐</div><h4>Tempo Traveller</h4><p>Group travel made easy — yatras, weddings, office trips and family tours.</p><span class="seats">12–20 passengers</span></div>
+    <div class="sec-head reveal">
+      <h2>The fleet</h2>
+      <p>From a quick city run to a full family yatra — pick the size, we bring the car.</p>
+    </div>
+    <div class="fleet reveal">
+      <div class="fleet-row">
+        <div class="ic"><svg viewBox="0 0 64 64" fill="none"><path d="M8 42h48M16 42l7-15h18l7 15" stroke="#F5B301" stroke-width="4.5" stroke-linecap="round"/><circle cx="20" cy="47" r="4.5" fill="#F7F5EE"/><circle cx="44" cy="47" r="4.5" fill="#F7F5EE"/></svg></div>
+        <h3>Sedan</h3>
+        <p>Comfortable AC sedan for city rides, airport drops and short outstation trips.</p>
+        <span class="seats">4 passengers</span>
+      </div>
+      <div class="fleet-row">
+        <div class="ic"><svg viewBox="0 0 64 64" fill="none"><path d="M7 42h50M13 42V24h30l8 12v6" stroke="#F5B301" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="47" r="4.5" fill="#F7F5EE"/><circle cx="45" cy="47" r="4.5" fill="#F7F5EE"/></svg></div>
+        <h3>SUV / Ertiga</h3>
+        <p>Extra room for family trips, hill stations and longer journeys with luggage.</p>
+        <span class="seats">6–7 passengers</span>
+      </div>
+      <div class="fleet-row">
+        <div class="ic"><svg viewBox="0 0 64 64" fill="none"><path d="M8 42h48M15 42l8-17h20l6 17M32 25v17" stroke="#F5B301" stroke-width="4.5" stroke-linecap="round"/><circle cx="20" cy="47" r="4.5" fill="#F7F5EE"/><circle cx="44" cy="47" r="4.5" fill="#F7F5EE"/></svg></div>
+        <h3>Innova / Crysta</h3>
+        <p>Premium comfort for weddings, VIP guests, corporate travel and long tours.</p>
+        <span class="seats">6–8 passengers</span>
+      </div>
+      <div class="fleet-row">
+        <div class="ic"><svg viewBox="0 0 64 64" fill="none"><path d="M6 44h52M10 44V18h36l8 14v12M18 26h8M32 26h8" stroke="#F5B301" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="49" r="4.5" fill="#F7F5EE"/><circle cx="46" cy="49" r="4.5" fill="#F7F5EE"/></svg></div>
+        <h3>Tempo Traveller</h3>
+        <p>Group travel made easy — yatras, weddings, office trips and family tours.</p>
+        <span class="seats">12–20 passengers</span>
+      </div>
     </div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <h3 class="title">Services</h3>
-    <p class="intro">One call for all your travel needs in and around <span data-city>North India</span>.</p>
-    <div class="grid">
-      <div class="svc"><div class="ic">🏙️</div><h4>Local City Rides</h4><p>Hourly packages and point-to-point rides within the city.</p></div>
-      <div class="svc"><div class="ic">🛣️</div><h4>Outstation Trips</h4><p>One-way and round trips to nearby cities and hill stations.</p></div>
-      <div class="svc"><div class="ic">✈️</div><h4>Airport Transfers</h4><p>On-time airport pickup and drop, day or night.</p></div>
-      <div class="svc"><div class="ic">🛕</div><h4>Yatra &amp; Tour Packages</h4><p>Char Dham, temple tours and custom holiday itineraries.</p></div>
-      <div class="svc"><div class="ic">💍</div><h4>Wedding Cars</h4><p>Decorated cars and guest transport for wedding functions.</p></div>
-      <div class="svc"><div class="ic">🏢</div><h4>Corporate &amp; Monthly</h4><p>Monthly rentals and staff transport for offices.</p></div>
+    <div class="fare-board reveal">
+      <span class="sample-tag">Sample rates</span>
+      <h2 style="margin-top:14px">Fare board</h2>
+      <p style="color:var(--mist);max-width:54ch;margin-top:8px">Indicative per-kilometre rates so customers can estimate before they message. The real website shows your actual rates.</p>
+      <div class="fare-grid">
+        <div class="fare-card"><h3>Sedan</h3><div class="per">₹12<small>/km</small></div><p>City + outstation · min. billing applies</p></div>
+        <div class="fare-card featured"><h3>SUV / Ertiga</h3><div class="per">₹16<small>/km</small></div><p>Most booked for family outstation trips</p></div>
+        <div class="fare-card"><h3>Innova Crysta</h3><div class="per">₹22<small>/km</small></div><p>Premium comfort, wedding &amp; VIP duty</p></div>
+        <div class="fare-card"><h3>Tempo Traveller</h3><div class="per">₹28<small>/km</small></div><p>12–20 seats for groups and yatras</p></div>
+      </div>
+      <p class="fare-note">Sample rates only — toll, parking and driver allowance as applicable. Final fare always confirmed on WhatsApp before travel.</p>
     </div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <h3 class="title">Popular Routes</h3>
-    <p class="intro">Frequently booked trips across North India. Ask on WhatsApp for fare of any route.</p>
-    <div class="routes">
-      <span class="route">Delhi ⇄ Agra</span>
-      <span class="route">Delhi ⇄ Jaipur</span>
-      <span class="route">Delhi ⇄ Haridwar / Rishikesh</span>
-      <span class="route">Delhi ⇄ Manali</span>
-      <span class="route">Delhi ⇄ Shimla</span>
-      <span class="route">Varanasi ⇄ Prayagraj</span>
-      <span class="route">Jaipur ⇄ Udaipur</span>
-      <span class="route">Chandigarh ⇄ Shimla</span>
-      <span class="route">Lucknow ⇄ Ayodhya</span>
-      <span class="route">Char Dham Yatra</span>
+    <div class="sec-head reveal">
+      <h2>Popular routes</h2>
+      <p>Tap a route and it fills your booking form. Ask on WhatsApp for the fare of any route.</p>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack"></div>
+  </div>
+  <div class="wrap">
+    <div class="route-btns reveal" id="routeBtns"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Services</h2>
+      <p>One number for every trip in and around <span data-city>North India</span>.</p>
+    </div>
+    <div class="svc-grid reveal">
+      <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 21V8l6-4v17M10 21V11l7-3v13M3 21h18"/></svg></div><h3>Local city rides</h3><p>Hourly packages and point-to-point rides within the city.</p></div>
+      <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M6 21L10 3M18 21L14 3M12 18v-3M12 11V8"/></svg></div><h3>Outstation trips</h3><p>One-way and round trips to nearby cities and hill stations.</p></div>
+      <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M3 12l18-7-6 7 6 7-18-7zM15 12H3"/></svg></div><h3>Airport transfers</h3><p>On-time airport pickup and drop, day or night.</p></div>
+      <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 3l7 8H5l7-8zM5 21h14M8 21v-6h8v6"/></svg></div><h3>Yatra &amp; tours</h3><p>Char Dham, temple tours and custom holiday itineraries.</p></div>
+      <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="10" r="5"/></svg></div><h3>Wedding cars</h3><p>Decorated cars and guest transport for wedding functions.</p></div>
+      <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a3 3 0 016 0v2"/></svg></div><h3>Corporate &amp; monthly</h3><p>Monthly rentals and staff transport for offices.</p></div>
     </div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <h3 class="title">How Booking Works</h3>
-    <p class="intro">No app download, no sign-up.</p>
-    <div class="steps">
-      <div class="step"><div class="n">1</div><strong>Fill the form</strong><p>Pickup, drop, date and car type — takes under a minute.</p></div>
-      <div class="step"><div class="n">2</div><strong>Send on WhatsApp</strong><p>Your trip details open in WhatsApp. Just press send.</p></div>
-      <div class="step"><div class="n">3</div><strong>Get fare &amp; confirm</strong><p>Receive the fare and driver details on WhatsApp before your trip.</p></div>
+    <div class="sec-head reveal">
+      <h2>How booking works</h2>
+      <p>No app download. No sign-up. Three steps.</p>
+    </div>
+    <div class="steps reveal">
+      <div class="step"><div class="n">01</div><h3>Fill the form</h3><p>Pickup, drop, date and car type — under a minute.</p></div>
+      <div class="step"><div class="n">02</div><h3>Send on WhatsApp</h3><p>Your trip details open in WhatsApp. Just press send.</p></div>
+      <div class="step"><div class="n">03</div><h3>Fare &amp; confirm</h3><p>Fare and driver details come back on WhatsApp before your trip.</p></div>
     </div>
 
-    <div class="cta">
-      <h3>Need a cab today?</h3>
-      <p>Call or WhatsApp <span data-biz>North India Cab Service</span> — quick reply, clear fare.</p>
-      <div class="btns">
-        <a class="btn dark" data-call href="#book">📞 Call Now</a>
-        <a class="btn wa" data-wa href="#book" target="_blank" rel="noopener">💬 WhatsApp Us</a>
+    <div class="final reveal">
+      <h2>Need a cab today?</h2>
+      <p>Call or WhatsApp <span data-biz>North India Cab Service</span> — quick reply, clear fare, car at your door.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <a class="btn btn-dark" data-call href="#book">Call now</a>
+        <a class="btn btn-white" data-wa href="#book" target="_blank" rel="noopener">WhatsApp us</a>
       </div>
     </div>
   </div>
@@ -223,16 +387,15 @@
 
 <footer>
   <div class="wrap">
-    <div class="fname" data-biz>North India Cab Service</div>
-    <div>📍 <span data-city>North India</span> · Local &amp; outstation cab booking</div>
-    <div id="footPhone"></div>
-    <p class="sample">Concept sample by Ezsites — your real site will have your photos, fleet and prices.</p>
+    <div class="big" data-biz>North India Cab Service</div>
+    <p class="meta"><span data-city>North India</span> · Local &amp; outstation cab booking <span id="footPhone"></span></p>
+    <p class="sample"><b>Concept sample by Ezsites</b> — not the official website. Sample rates shown; your real site will carry your photos, fleet, routes and prices.</p>
   </div>
 </footer>
 
 <div class="sticky">
-  <a class="c" data-call href="#book">📞 Call Now</a>
-  <a class="w" data-wa href="#book" target="_blank" rel="noopener">💬 WhatsApp</a>
+  <a class="c" data-call href="#book">Call now</a>
+  <a class="w" data-wa href="#book" target="_blank" rel="noopener">WhatsApp</a>
 </div>
 
 <script>
@@ -255,25 +418,62 @@
   services.forEach(function(s){
     var span = document.createElement('span');
     span.className = 'chip';
-    span.textContent = '✓ ' + s;
+    span.textContent = s;
     chips.appendChild(span);
   });
 
   var waText = encodeURIComponent('Namaste ' + biz + ', I want to book a cab in ' + city + '. Please share fare and availability.');
-  document.querySelectorAll('[data-call]').forEach(function(a){
-    if (phone) a.href = 'tel:+' + phone;
-  });
-  document.querySelectorAll('[data-wa]').forEach(function(a){
-    if (phone) a.href = 'https://wa.me/' + phone + '?text=' + waText;
-  });
+  document.querySelectorAll('[data-call]').forEach(function(a){ if (phone) a.href = 'tel:+' + phone; });
+  document.querySelectorAll('[data-wa]').forEach(function(a){ if (phone) a.href = 'https://wa.me/' + phone + '?text=' + waText; });
   if (phone) {
-    var fp = document.getElementById('footPhone');
-    fp.textContent = '📞 +' + phone.slice(0,2) + ' ' + phone.slice(2,7) + ' ' + phone.slice(7);
+    document.getElementById('footPhone').textContent = '· +' + phone.slice(0,2) + ' ' + phone.slice(2,7) + ' ' + phone.slice(7);
   }
 
+  /* routes */
+  var routes = [
+    ['Delhi','Agra'],['Delhi','Jaipur'],['Delhi','Haridwar / Rishikesh'],['Delhi','Manali'],
+    ['Delhi','Shimla'],['Varanasi','Prayagraj'],['Jaipur','Udaipur'],['Chandigarh','Shimla'],
+    ['Lucknow','Ayodhya'],[city,'Airport'],[city,'Outstation'],['Char Dham','Yatra']
+  ];
+  var track = document.getElementById('marqueeTrack');
+  var labels = routes.map(function(r){ return r[0] + ' ⇄ ' + r[1]; });
+  labels.concat(labels).forEach(function(t){
+    var s = document.createElement('span'); s.textContent = t; track.appendChild(s);
+  });
+  var btns = document.getElementById('routeBtns');
+  routes.slice(0,8).forEach(function(r){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'route-btn';
+    b.textContent = r[0] + ' ⇄ ' + r[1];
+    b.addEventListener('click', function(){
+      document.getElementById('pickup').value = r[0];
+      document.getElementById('drop').value = r[1];
+      syncStub();
+      document.getElementById('book').scrollIntoView({behavior:'smooth'});
+    });
+    btns.appendChild(b);
+  });
+
+  /* live ticket stub */
+  var rates = {'Sedan (4 seater)':'₹12/km sample','SUV / Ertiga (6–7 seater)':'₹16/km sample','Innova / Innova Crysta':'₹22/km sample','Tempo Traveller (12–20 seater)':'₹28/km sample','Not sure — suggest best':'Fare on WhatsApp'};
+  function syncStub(){
+    var p = document.getElementById('pickup').value.trim();
+    var d = document.getElementById('drop').value.trim();
+    document.getElementById('stubRoute').textContent = (p || 'Pickup') + ' → ' + (d || 'Drop');
+    var dt = document.getElementById('date').value;
+    var tm = document.getElementById('time').value;
+    document.getElementById('stubWhen').textContent = dt ? (dt + (tm ? ' · ' + tm : '')) : 'Pick date & time';
+    var car = document.getElementById('car').value;
+    document.getElementById('stubCar').textContent = car;
+    document.getElementById('stubFare').textContent = rates[car] || 'Fare on WhatsApp';
+  }
+  ['pickup','drop','date','time','car'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', syncStub);
+    document.getElementById(id).addEventListener('change', syncStub);
+  });
+
   var dateInput = document.getElementById('date');
-  var today = new Date();
-  dateInput.min = today.toISOString().slice(0,10);
+  dateInput.min = new Date().toISOString().slice(0,10);
 
   document.getElementById('bookingForm').addEventListener('submit', function(e){
     e.preventDefault();
@@ -295,6 +495,12 @@
       'Please share the fare and confirm availability. Thank you!';
     window.open('https://wa.me/' + phone + '?text=' + encodeURIComponent(msg), '_blank');
   });
+
+  /* scroll reveals */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
 })();
 </script>
 </body>

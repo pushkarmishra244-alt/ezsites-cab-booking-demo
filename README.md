@@ -1,17 +1,17 @@
 # Ezsites Cab Booking Demo
 
-Simple, mobile-first cab booking sample website by Ezsites. One static page that personalizes itself from URL parameters, so every cab business can be shown "their" sample:
+Live: https://ezsites-cab-booking-demo.vercel.app/
+Personalised example: https://ezsites-cab-booking-demo.vercel.app/?b=Deep%20Travels&c=Ambala&p=919915686778&s=Local%20Ambala%20cabs,outstation/intercity%20taxis
 
-- `?b=` business name
-- `?c=` city
-- `?p=` phone with country code (e.g. `919876543210`) — used for call, WhatsApp buttons and the booking form
-- `?s=` comma-separated services (optional)
+One demo link, personalised per prospect via URL params:
+- `b` business name · `c` city · `p` WhatsApp phone (10-digit auto-prefixed 91) · `s` comma-separated services (max 4 chips)
+- Booking form + call/WhatsApp CTAs deep-link to the prospect's own number with a prefilled trip message.
+- Concept sample labelling top strip + footer; sample per-km fare board clearly labelled.
 
-The booking form (pickup, drop, date, time, car type, name) opens WhatsApp with the booking details prefilled to the business number.
+## Design plan (web_design skill, two-pass, remade 25 Dec 2026)
+Direction: **Highway sign-board** — the hero is an Indian highway direction board: deep green panel, white inset border, bolt dots, giant city name, animated asphalt road with dashed centre line and a driving cab. Booking form is a trip ticket with a dashed stub that updates live (route/date/car/sample rate). Fleet as spec rows, fare board like a toll rate chart, routes marquee + tap-to-fill route buttons.
 
-**Live site:** https://ezsites-cab-booking-demo.vercel.app/
-
-Example personalized link:
-https://ezsites-cab-booking-demo.vercel.app/?b=Radhe%20Radhe%20Taxi%20Service&c=Noida&p=917607305981
-
-Concept sample — a real client site gets their own photos, fleet and prices.
+Tokens: Highway Green #0E4D3C · Deep Green #083528 · Sign White #F7F5EE · Signal Yellow #F5B301 · Asphalt #1E2426 · Reflector Orange #E85D26 · Mist #DCE8E2
+Type: Oswald (display, road-sign condensed) + Public Sans (body)
+Dials: variance 7 · motion 6 · density 5
+Critique pass: removed generic navy/amber gradient + emoji icons (SVG line icons instead), no identical grey cards, boldness spent on the sign-board hero + road, quiet elsewhere. AA contrast, 44px+ targets, reduced-motion respected, mobile sticky Call/WhatsApp bar.
